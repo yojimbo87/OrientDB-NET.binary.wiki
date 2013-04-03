@@ -4,7 +4,7 @@ Currently driver can be installed by cloning github repository, building the pro
 
 ## Setup database connection pool
 
-Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with required parameters:
+Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with connection parameters.
 
 ```cs
 OClient.CreateDatabasePool(
@@ -19,13 +19,23 @@ OClient.CreateDatabasePool(
 );
 ```
 
-## Create and use database connection
+## Get database connection from the pool
 
-Pre-created database connections from the pool are used when ```ODatabase``` class is instantiated with connection alias parameter:
+Pre-created database connections from the pool can be used when ```ODatabase``` class is instantiated with connection alias parameter.
 
 ```cs
 using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 {
     // use database functionality within this context
 }
+```
+
+If the database instance isn't created with ```using``` keyword it should be closed as soon as possible by calling ```Close``` or ```Dispose``` method.
+
+```cs
+ODatabase database = new ODatabase("myTestDatabaseAlias");
+
+// some code dealing with database instance
+
+database.Close(); // or database.Dispose()
 ```
