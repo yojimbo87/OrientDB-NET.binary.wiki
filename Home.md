@@ -4,7 +4,7 @@ Currently driver can be installed by cloning github repository, building the pro
 
 ## Setup database connection pool
 
-Pool of pre-initialized database connections can be created with ```OClient``` static class:
+Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with required parameters:
 
 ```cs
 OClient.CreateDatabasePool(
@@ -20,3 +20,12 @@ OClient.CreateDatabasePool(
 ```
 
 ## Create and use database connection
+
+Pre-created database connections from the pool are used when ```ODatabase``` class is instantiated with connection alias parameter:
+
+```cs
+using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
+{
+    // use database functionality within this context
+}
+```
