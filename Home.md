@@ -10,7 +10,7 @@ Currently driver can be installed by cloning github repository, building the pro
 
 ### Setup database connection pool
 
-Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with connection parameters.
+Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with connection parameters. Reason behind connection pooling is to save time during which the client connects with server. Once pool is initiated it contains a number of ready to use persistent connections which are used by ```ODatabase``` object transparently.
 
 ```cs
 OClient.CreateDatabasePool(
