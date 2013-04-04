@@ -1,3 +1,7 @@
+  - [Installation](#installation)
+  - [Setup database connection pool](#setup-database-connection-pool)
+  - [Get database connection from the pool](#get-database-connection-from-the-pool)
+
 ## Installation
 
 Currently driver can be installed by cloning github repository, building the project and referencing dll file. Nuget package will come soon.
