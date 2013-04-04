@@ -1,6 +1,6 @@
-  - [Installation](#installation)
-  - [Setup database connection pool](#setup-database-connection-pool)
-  - [Get database connection from the pool](#get-database-connection-from-the-pool)
+  - [Installation](#Installation)
+  - [Setup database connection pool](#Setup-database-connection-pool)
+  - [Get database connection from the pool](#Get-database-connection-from-the-pool)
 
 ## Installation
 
