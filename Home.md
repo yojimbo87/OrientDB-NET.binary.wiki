@@ -1,6 +1,6 @@
-  - [Installation](#Installation)
-  - [Setup database connection pool](#Setup-database-connection-pool)
-  - [Get database connection from the pool](#Get-database-connection-from-the-pool)
+  - [Installation](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#installation)
+  - [Setup database connection pool](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool)
+  - [Get database connection from the pool](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#get-database-connection-from-the-pool)
 
 ## Installation
 
