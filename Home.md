@@ -2,11 +2,13 @@
   - [Setup database connection pool](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool)
   - [Get database connection from the pool](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#get-database-connection-from-the-pool)
 
-## Installation
+
+### Installation
 
 Currently driver can be installed by cloning github repository, building the project and referencing dll file. Nuget package will come soon.
 
-## Setup database connection pool
+
+### Setup database connection pool
 
 Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with connection parameters.
 
@@ -23,7 +25,8 @@ OClient.CreateDatabasePool(
 );
 ```
 
-## Get database connection from the pool
+
+### Get database connection from the pool
 
 Pre-created database connections from the pool can be used when ```ODatabase``` class is instantiated with connection alias parameter.
 
