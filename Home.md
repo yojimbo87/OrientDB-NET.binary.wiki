@@ -28,7 +28,7 @@ OClient.CreateDatabasePool(
 
 ### Get database connection from the pool
 
-Pre-created database connections from the pool can be used when ```ODatabase``` class is instantiated with connection alias parameter.
+Pre-created database connections from the pool can be used when ```ODatabase``` object is instantiated with connection alias parameter.
 
 ```cs
 using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
@@ -37,7 +37,7 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 }
 ```
 
-If the database instance isn't created with ```using``` keyword it should be closed as soon as possible by calling ```Close``` or ```Dispose``` method.
+If the database instance isn't enclosed with ```using``` keyword it should be closed as soon as possible by calling ```Close``` or ```Dispose``` method.
 
 ```cs
 ODatabase database = new ODatabase("myTestDatabaseAlias");
