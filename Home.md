@@ -134,7 +134,7 @@ Result of chained operations is SQL string which can be accessed by calling `ToS
 ```csharp
 // CREATE CLASS TestVertexClass EXTENDS OGraphVertex
 string query = database
-    .Create.Class("TestVertexClass")
+    .Create.Class("TestClass")
     .Extends("OGraphVertex")
     .ToString();
 ```
@@ -142,7 +142,7 @@ string query = database
       <td>
 ```csharp
 short classId = database
-    .Create.Class("TestVertexClass")
+    .Create.Class("TestClass")
     .Run();
 ```
       </td>
@@ -150,7 +150,7 @@ short classId = database
 ```csharp
 List<ORecord> result = database
     .Select("foo", "bar")
-    .From("TestVertexClass")
+    .From("TestClass")
     .ToList();
 ```
       </td>
