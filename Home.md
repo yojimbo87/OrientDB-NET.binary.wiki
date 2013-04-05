@@ -124,20 +124,26 @@ List<ORecord> result = database
   </tr></thead>
   <tbody>
   <tr>
-    <td>```
+    <td>
+```
 CREATE CLASS TestVertexClass
 EXTENDS OGraphVertex
-    ```</td>
-    <td>```csharp
+```
+    </td>
+    <td>
+```csharp
 database
     .Create.Class("TestVertexClass")
     .Extends("OGraphVertex")
-    ```</td>
-    <td>```csharp
+```
+    </td>
+    <td>
+```csharp
 database
     .Create.Class<TestVertexClass>()
     .Extends<OGraphVertex>()
-    ```</td>
+    ```
+    </td>
   </tr>
   </tbody>
 </table>
@@ -151,17 +157,23 @@ database
   </tr></thead>
   <tbody>
   <tr>
-    <td>```
+    <td>
+```
 CREATE CLUSTER TestVertexClass PHYSICAL
-    ```</td>
-    <td>```csharp
+    ```
+    </td>
+    <td>
+```csharp
 database
     .Create.Cluster("TestVertexClass", OClusterType.Physical)
-    ```</td>
-    <td>```csharp
+```
+    </td>
+    <td>
+```csharp
 database
     .Create.Cluster<TestVertexClass>(OClusterType.Physical)
-    ```</td>
+```
+    </td>
   </tr>
   </tbody>
 </table>
