@@ -31,7 +31,7 @@ OClient.CreateDatabasePool(
 
 ### Working with ODatabase instance
 
-Pre-created database connections from the pool can be used when `ODatabase` class is instantiated with connection alias parameter.
+Pre-created connections in the database pool are used when `ODatabase` class is instantiated with `alias` parameter. Use of `ODatabase` instance should be short living in order to return assigned connection to the pool as soon as possible for further reuse.
 
 ```cs
 using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
