@@ -165,13 +165,15 @@ CREATE CLUSTER TestVertexClass PHYSICAL
     <td>
 ```csharp
 database
-    .Create.Cluster("TestVertexClass", OClusterType.Physical)
+    .Create
+    .Cluster("TestVertexClass", OClusterType.Physical)
 ```
     </td>
     <td>
 ```csharp
 database
-    .Create.Cluster<TestVertexClass>(OClusterType.Physical)
+    .Create
+    .Cluster<TestVertexClass>(OClusterType.Physical)
 ```
     </td>
   </tr>
