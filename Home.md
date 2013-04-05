@@ -38,7 +38,7 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 }
 ```
 
-If the database instance isn't enclosed with ```using``` keyword it should be closed as soon as possible by calling ```Close``` or ```Dispose``` method.
+If the database instance isn't enclosed with ```using``` keyword it should be closed as soon as possible by calling ```Close``` or ```Dispose``` methods.
 
 ```cs
 ODatabase database = new ODatabase("myTestDatabaseAlias");
@@ -50,3 +50,5 @@ database.Close(); // or database.Dispose()
 
 
 ### ORecord and ODocument objects
+
+Database operations usually return results in the form of ```ORecord``` instances which contains several properties such as record identifier ```ORID```, ```Version``` number and record ```Type```. Furthermore each ```ORecord``` instance encapsulates ```ODocument``` object that represents a basic unit of data storage in the form of ```Dictionary<string, object>``` which makes it similar to JSON objects.
