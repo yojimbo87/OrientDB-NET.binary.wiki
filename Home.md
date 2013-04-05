@@ -1,7 +1,7 @@
   - [Installation](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#installation)
   - [Setup database connection pool with OClient](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool-with-oclient)
   - [Working with ODatabase instance](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#working-with-odatabase-instance)
-  - [ORecord and ODocument objects](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#orecord-and-odocument-objects)
+  - [ORecord and ODocument class](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#orecord-and-odocument-class)
   - [Query and Command methods](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#query-and-command-methods)
   - [Fluent API for SQL queries](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#fluent-api-for-sql-queries)
     - [[Create queries | Create-queries]]
@@ -52,7 +52,7 @@ database.Close(); // or database.Dispose()
 ```
 
 
-### ORecord and ODocument objects
+### ORecord and ODocument class
 
 Database operations usually return results in the form of `ORecord` instances which contains several properties such as record identifier `ORID`, `Version` number and record `Type`. Furthermore each `ORecord` class encapsulates `ODocument` object that represents a basic unit of data storage in the form of `Dictionary<string, object>` which makes it similar to JSON objects. `ODocument` expose three basic methods `HasField`, `GetField` and `SetField` that are used to store and retrieve data. These methods are also present in `ORecord` class.
 
@@ -69,7 +69,6 @@ if (document.HasField("foo") && document.HasField("bar") && document.HasField("e
     string embeddedFoo = document.GetField<string>("embedded.foo");
 }
 ```
-
 
 
 ### Query and Command methods
@@ -157,3 +156,6 @@ List<ORecord> result = database
     </tr>
   </tbody>
 </table>
+
+More examples on using the fluent API:
+  - [[Create queries | Create-queries]]
