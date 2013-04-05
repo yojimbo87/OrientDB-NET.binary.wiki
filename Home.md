@@ -87,32 +87,26 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 
 ### Fluent API for SQL queries
 
-`ODatabase` instance, apart from raw SQL strings, also provides [fluent](http://en.wikipedia.org/wiki/Fluent_interface) API (aka chaining) to help developers construct SQL commands in a more generic and structured way. For example instead of writing and executing this query
+`ODatabase` instance, apart from raw SQL strings, also provides [fluent](http://en.wikipedia.org/wiki/Fluent_interface) API (aka chaining) to help developers construct SQL commands in a more generic and structured way. For example instead of writing and executing raw SQL query string like this
 
 ```cs
-using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
-{
-    List<ORecord> result = database.Query(
-        "SELECT foo AS myFoo, " + 
-        "bar AS myBar " +
-        "FROM OGraphVertex " +
-        "WHERE someCollection CONTAINS 'some value' " +
-        "AND someField = 123"
-    );
-}
+List<ORecord> result = database.Query(
+    "SELECT foo AS myFoo, " + 
+    "bar AS myBar " +
+    "FROM OGraphVertex " +
+    "WHERE someCollection CONTAINS 'some value' " +
+    "AND someField = 123"
+);
 ```
 
-the API provides chainable method calls
+fluent API provides chainable method calls which help to construct and execute the query
 
 ```cs
-using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
-{
-    List<ORecord> result = database
-        .Select("foo").As("myFoo")
-        .Also("bar").As("myBar")
-        .From<OGraphVertex>()
-        .Where("someCollection").Contains("some value")
-        .And("someField").Equals(123)
-        .ToList();
-}
+List<ORecord> result = database
+    .Select("foo").As("myFoo")
+    .Also("bar").As("myBar")
+    .From<OGraphVertex>()
+    .Where("someCollection").Contains("some value")
+    .And("someField").Equals(123)
+    .ToList();
 ```
