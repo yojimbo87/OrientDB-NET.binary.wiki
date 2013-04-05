@@ -88,7 +88,7 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 
 ### Fluent API for SQL queries
 
-`ODatabase` instance, apart from raw SQL strings, also provides [fluent](http://en.wikipedia.org/wiki/Fluent_interface) API (aka chaining) to help developers construct SQL commands in a more generic and structured way. For example instead of writing and executing raw SQL query in string form, fluent API provides chainable method calls which help to construct and execute the query
+`ODatabase` instance, apart from raw SQL strings, also provides [fluent](http://en.wikipedia.org/wiki/Fluent_interface) API (aka chaining) to help developers construct SQL commands in a more generic and structured way. For example instead of writing and executing raw SQL query in string form, fluent API provides chainable method calls which help to construct and execute the query.
 
 <table>
   <thead>
@@ -122,8 +122,15 @@ List<ORecord> result = database
   </tbody>
 </table>
 
-Result of chained operations is SQL string which can be accessed by calling `ToString` method
+Result of chained operations is SQL string which can be accessed by calling `ToString` method. `Run` method in case of non-idempotent and `ToList` method in case of idempotent operations is used to execute the underlying SQL query which was constructed by the fluent API.
 
+<table>
+  <thead>
+    <tr><th>`ToString`</th><th>`Run`</th><th>`ToList`</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
 ```csharp
 // CREATE CLASS TestClass EXTENDS OGraphVertex
 string query = database
@@ -131,5 +138,26 @@ string query = database
     .Extends("OGraphVertex")
     .ToString();
 ```
-
-`Run` method in case of non-idempotent and `ToList` method in case of idempotent operations is used to execute SQL query which was constructed with the fluent API.
+      </td>
+    </tr>
+    <tr>
+      <td>
+```csharp
+short classId = database
+    .Create.Class("TestVertexClass")
+    .Run();
+```
+      </td>
+    </tr>
+    <tr>
+      <td>
+```csharp
+List<ORecord> result = database
+    .Select("foo", "bar")
+    .From("TestVertexClass")
+    .ToList();
+```
+      </td>
+    </tr>
+  </tbody>
+</table>
