@@ -88,7 +88,7 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 
 ### Fluent API for SQL queries
 
-`ODatabase` instance, apart from raw SQL strings, also provides [fluent](http://en.wikipedia.org/wiki/Fluent_interface) API (aka chaining) to help developers construct SQL commands in a more generic and structured way. For example instead of writing and executing raw SQL query string like this
+`ODatabase` instance, apart from raw SQL strings, also provides [fluent](http://en.wikipedia.org/wiki/Fluent_interface) API (aka chaining) to help developers construct SQL commands in a more generic and structured way. For example instead of writing and executing raw SQL query in string form
 
 ```csharp
 List<ORecord> result = database.Query(
@@ -112,3 +112,14 @@ List<ORecord> result = database
     .ToList();
 ```
 
+Result of chained operations is SQL string which can be accessed by calling `ToString` method
+
+```csharp
+// CREATE CLASS TestClass EXTENDS OGraphVertex
+string query = database
+    .Create.Class("TestClass")
+    .Extends("OGraphVertex")
+    .ToString();
+```
+
+`Run` method in case of non-idempotent and `ToList` method in case of idempotent operations is used to execute SQL query which was constructed with the fluent API.
