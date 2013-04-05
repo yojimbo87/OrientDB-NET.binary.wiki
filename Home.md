@@ -120,7 +120,7 @@ List<ORecord> result = database
 
 <table>
   <thead><tr>
-    <th>SQL</th><th>Fluent untyped</th><th>Fluent typed</th>
+    <th>SQL</th><th>Fluent</th>
   </tr></thead>
   <tbody>
   <tr>
