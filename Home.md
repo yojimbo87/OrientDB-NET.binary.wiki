@@ -86,3 +86,5 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 
 
 ### Fluent API for SQL queries
+
+`ODatabase` instance, apart from raw SQL strings, also provides [fluent](http://en.wikipedia.org/wiki/Fluent_interface) API aka chaining to help developers construct SQL commands in a more generic and structured way.
