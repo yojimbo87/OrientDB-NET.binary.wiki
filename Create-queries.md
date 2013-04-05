@@ -85,5 +85,38 @@ database
 ```
     </td>
   </tr>
+
+  <tr>
+    <td>
+```
+CREATE VERTEX TestVertexClass
+CLUSTER OGraphVertex
+SET Foo = 'foo string value',
+Bar = 12345
+```
+    </td>
+    <td>
+```csharp
+database
+    .Create.Vertex("TestVertexClass")
+    .Cluster("OGraphVertex")
+    .Set("Foo", "foo string value")
+    .Also("Bar", 12345)
+    .Run();
+```
+or
+```csharp
+TestVertexClass testObj = new TestVertexClass();
+testObj.Foo = "foo string value";
+testObj.Bar = 12345;
+
+database
+    .Create.Vertex<TestVertexClass>()
+    .Cluster<OGraphVertex>()
+    .Set(testObj)
+    .Run();
+```
+    </td>
+  </tr>
   </tbody>
 </table>
