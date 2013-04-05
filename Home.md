@@ -142,7 +142,7 @@ database
 database
     .Create.Class<TestVertexClass>()
     .Extends<OGraphVertex>()
-    ```
+```
     </td>
   </tr>
   </tbody>
@@ -160,7 +160,7 @@ database
     <td>
 ```
 CREATE CLUSTER TestVertexClass PHYSICAL
-    ```
+```
     </td>
     <td>
 ```csharp
