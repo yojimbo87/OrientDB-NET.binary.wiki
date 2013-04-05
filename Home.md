@@ -1,7 +1,7 @@
   - [Installation](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#installation)
   - [Setup database connection pool with OClient](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool-with-oclient)
   - [Working with ODatabase instance](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#working-with-odatabase-instance)
-  - [ORecord and ODocument objects](#orecord-and-odocument-objects)
+  - [ORecord and ODocument objects](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#orecord-and-odocument-objects)
 
 
 ### Installation
