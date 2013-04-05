@@ -73,7 +73,7 @@ if (document.HasField("foo") && document.HasField("bar") && document.HasField("e
 
 ### Query and Command methods
 
-`ODatabase` class provides `Query` method for idempotent (select) and `Command` method for non-idempotent (insert, update, ...) commands for executing raw [SQL](https://github.com/nuvolabase/orientdb/wiki/SQL) strings.
+`ODatabase` class provides `Query` method for idempotent (e.g. select) and `Command` method for non-idempotent (e.g. insert, update, ...) commands for executing raw SQL strings. To know more about OrientDB querying capabilities check out its [SQL docs](https://github.com/nuvolabase/orientdb/wiki/SQL).
 
 ```cs
 using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
