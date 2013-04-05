@@ -5,7 +5,7 @@
   - [Query and Command methods](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#query-and-command-methods)
   - [Fluent API for SQL queries](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#fluent-api-for-sql-queries)
     - [Create class](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#create-class)
-    - [Create cluster]()
+    - [Create cluster](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#create-cluster)
     - [Create edge]()
     - [Create vertex]()
 
@@ -124,26 +124,44 @@ List<ORecord> result = database
   </tr></thead>
   <tbody>
   <tr>
-    <td>
-```
+    <td>```
 CREATE CLASS TestVertexClass
 EXTENDS OGraphVertex
-```
-    </td>
-    <td>
-```csharp
+    ```</td>
+    <td>```csharp
 database
     .Create.Class("TestVertexClass")
     .Extends("OGraphVertex")
-```
-    </td>
-    <td>
-```csharp
+    ```</td>
+    <td>```csharp
 database
     .Create.Class<TestVertexClass>()
     .Extends<OGraphVertex>()
-```
-    </td>
+    ```</td>
+  </tr>
+  </tbody>
+</table>
+
+
+###### Create cluster
+
+<table>
+  <thead><tr>
+    <th>SQL</th><th>Fluent untyped</th><th>Fluent typed</th>
+  </tr></thead>
+  <tbody>
+  <tr>
+    <td>```
+CREATE CLUSTER TestVertexClass PHYSICAL
+    ```</td>
+    <td>```csharp
+database
+    .Create.Cluster("TestVertexClass", OClusterType.Physical)
+    ```</td>
+    <td>```csharp
+database
+    .Create.Cluster<TestVertexClass>(OClusterType.Physical)
+    ```</td>
   </tr>
   </tbody>
 </table>
