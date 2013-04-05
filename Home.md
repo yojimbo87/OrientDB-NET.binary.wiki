@@ -2,6 +2,7 @@
   - [Setup database connection pool with OClient](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool-with-oclient)
   - [Working with ODatabase instance](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#working-with-odatabase-instance)
   - [ORecord and ODocument objects](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#orecord-and-odocument-objects)
+  - [Fluent API]()
 
 
 ### Installation
@@ -11,7 +12,7 @@ Currently driver can be installed by cloning github repository, building the pro
 
 ### Setup database connection pool with OClient
 
-Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with connection parameters. Reason behind connection pooling is to save time during which the client connects with server. Once pool is initiated it contains a number of ready to use persistent connections which are used by ```ODatabase``` object transparently. Previously created database connect pools can be removed with ```OClient.DropDatabasePool``` static method.
+Pool of pre-initialized database connections can be created with `OClient.CreateDatabasePool` static method with connection parameters. Reason behind connection pooling is to save time during which the client connects with server. Once pool is initiated it contains a number of ready to use persistent connections which are used by `ODatabase` object transparently. Previously created database connect pools can be removed with `OClient.DropDatabasePool` static method.
 
 ```cs
 OClient.CreateDatabasePool(
@@ -29,7 +30,7 @@ OClient.CreateDatabasePool(
 
 ### Working with ODatabase instance
 
-Pre-created database connections from the pool can be used when ```ODatabase``` object is instantiated with connection alias parameter.
+Pre-created database connections from the pool can be used when `ODatabase` class is instantiated with connection alias parameter.
 
 ```cs
 using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
@@ -51,7 +52,7 @@ database.Close(); // or database.Dispose()
 
 ### ORecord and ODocument objects
 
-Database operations usually return results in the form of ```ORecord``` instances which contains several properties such as record identifier ```ORID```, ```Version``` number and record ```Type```. Furthermore each ```ORecord``` instance encapsulates ```ODocument``` object that represents a basic unit of data storage in the form of ```Dictionary<string, object>``` which makes it similar to JSON objects. ```ODocument``` expose three basic methods ```HasField```, ```GetField``` and ```SetField``` that are used to store and retrieve data.
+Database operations usually return results in the form of `ORecord` instances which contains several properties such as record identifier `ORID`, `Version` number and record `Type`. Furthermore each `ORecord` class encapsulates `ODocument` object that represents a basic unit of data storage in the form of `Dictionary<string, object>` which makes it similar to JSON objects. `ODocument` expose three basic methods `HasField`, `GetField` and `SetField` that are used to store and retrieve data. These methods are also present in `ORecord` class.
 
 ```cs
 ODocument document = new ODocument();
@@ -66,3 +67,21 @@ if (document.HasField("foo") && document.HasField("bar") && document.HasField("e
     string embeddedFoo = document.GetField<string>("embedded.foo");
 }
 ```
+
+
+
+### Query and Command methods
+
+`ODatabase` class provides `Query` method for idempotent (select) and `Command` method for non-idempotent (insert, update, ...) commands for executing raw [SQL](https://github.com/nuvolabase/orientdb/wiki/SQL) strings.
+
+```cs
+using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
+{
+    database.Command("INSERT INTO Profile (name, surname) values ('Jay', 'Miner')");
+
+    List<ORecord> result = database.Query("SELECT FROM Profile");
+}
+```
+
+
+### Fluent API for SQL queries
