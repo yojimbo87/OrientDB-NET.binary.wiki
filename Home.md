@@ -15,7 +15,7 @@ Currently driver can be installed by cloning github repository, building the pro
 
 Pool of pre-initialized database connections can be created with `OClient.CreateDatabasePool` static method with connection parameters. Reason behind connection pooling is to save time during which the client connects with server. Once pool is initiated it contains a number of ready to use persistent connections which are used by `ODatabase` object transparently. Previously created database connect pools can be removed with `OClient.DropDatabasePool` static method.
 
-```cs
+```csharp
 OClient.CreateDatabasePool(
     "127.0.0.1",
     2424,
@@ -33,7 +33,7 @@ OClient.CreateDatabasePool(
 
 Pre-created connections in the database pool are used when `ODatabase` class is instantiated with `alias` parameter. Use of `ODatabase` instance should be short living in order to return assigned connection to the pool as soon as possible for further reuse.
 
-```cs
+```csharp
 using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 {
     // use database functionality within this context
@@ -42,7 +42,7 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 
 If the database instance isn't enclosed with ```using``` keyword it should be closed as soon as possible by calling ```Close``` or ```Dispose``` methods.
 
-```cs
+```csharp
 ODatabase database = new ODatabase("myTestDatabaseAlias");
 
 // some code dealing with database instance
@@ -55,7 +55,7 @@ database.Close(); // or database.Dispose()
 
 Database operations usually return results in the form of `ORecord` instances which contains several properties such as record identifier `ORID`, `Version` number and record `Type`. Furthermore each `ORecord` class encapsulates `ODocument` object that represents a basic unit of data storage in the form of `Dictionary<string, object>` which makes it similar to JSON objects. `ODocument` expose three basic methods `HasField`, `GetField` and `SetField` that are used to store and retrieve data. These methods are also present in `ORecord` class.
 
-```cs
+```csharp
 ODocument document = new ODocument();
 document.SetField("foo", "foo string value");
 document.SetField("bar", 12345);
@@ -75,7 +75,7 @@ if (document.HasField("foo") && document.HasField("bar") && document.HasField("e
 
 `ODatabase` class provides `Query` method for idempotent (e.g. select) and `Command` method for non-idempotent (e.g. insert, update, ...) commands for executing raw SQL strings. To know more about OrientDB querying capabilities check out its [SQL docs](https://github.com/nuvolabase/orientdb/wiki/SQL).
 
-```cs
+```csharp
 using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 {
     database.Command("INSERT INTO Profile (name, surname) values ('Jay', 'Miner')");
@@ -89,7 +89,7 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 
 `ODatabase` instance, apart from raw SQL strings, also provides [fluent](http://en.wikipedia.org/wiki/Fluent_interface) API (aka chaining) to help developers construct SQL commands in a more generic and structured way. For example instead of writing and executing raw SQL query string like this
 
-```cs
+```csharp
 List<ORecord> result = database.Query(
     "SELECT foo AS myFoo, " + 
     "bar AS myBar " +
@@ -101,7 +101,7 @@ List<ORecord> result = database.Query(
 
 fluent API provides chainable method calls which help to construct and execute the query
 
-```cs
+```csharp
 List<ORecord> result = database
     .Select("foo").As("myFoo")
     .Also("bar").As("myBar")
