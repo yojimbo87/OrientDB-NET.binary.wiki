@@ -4,10 +4,7 @@
   - [ORecord and ODocument objects](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#orecord-and-odocument-objects)
   - [Query and Command methods](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#query-and-command-methods)
   - [Fluent API for SQL queries](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#fluent-api-for-sql-queries)
-    - [Create class](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#create-class)
-    - [Create cluster](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#create-cluster)
-    - [Create edge]()
-    - [Create vertex]()
+  - [Fluent API examples](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#fluent-api-examples)
 
 
 ### Installation
@@ -116,7 +113,7 @@ List<ORecord> result = database
 ```
 
 
-###### Create class
+### Fluent API examples
 
 <table>
   <thead><tr>
@@ -144,17 +141,6 @@ database
 ```
     </td>
   </tr>
-  </tbody>
-</table>
-
-
-###### Create cluster
-
-<table>
-  <thead><tr>
-    <th>SQL</th><th>Fluent</th>
-  </tr></thead>
-  <tbody>
   <tr>
     <td>
 ```
