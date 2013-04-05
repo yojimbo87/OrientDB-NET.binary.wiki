@@ -139,8 +139,6 @@ string query = database
     .ToString();
 ```
       </td>
-    </tr>
-    <tr>
       <td>
 ```csharp
 short classId = database
@@ -148,8 +146,6 @@ short classId = database
     .Run();
 ```
       </td>
-    </tr>
-    <tr>
       <td>
 ```csharp
 List<ORecord> result = database
