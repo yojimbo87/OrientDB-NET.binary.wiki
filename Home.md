@@ -136,7 +136,7 @@ database
     .Create.Class("TestVertexClass")
     .Extends("OGraphVertex")
 ```
-
+or
 ```csharp
 database
     .Create.Class<TestVertexClass>()
@@ -152,7 +152,7 @@ database
 
 <table>
   <thead><tr>
-    <th>SQL</th><th>Fluent untyped</th><th>Fluent typed</th>
+    <th>SQL</th><th>Fluent</th>
   </tr></thead>
   <tbody>
   <tr>
@@ -164,14 +164,12 @@ CREATE CLUSTER TestVertexClass PHYSICAL
     <td>
 ```csharp
 database
-    .Create
-    .Cluster("TestVertexClass", OClusterType.Physical)
+    .Create.Cluster("TestVertexClass", OClusterType.Physical)
 ```
-
+or
 ```csharp
 database
-    .Create
-    .Cluster<TestVertexClass>(OClusterType.Physical)
+    .Create.Cluster<TestVertexClass>(OClusterType.Physical)
 ```
     </td>
   </tr>
