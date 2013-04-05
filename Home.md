@@ -1,7 +1,7 @@
   - [Installation](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#installation)
-  - [Setup database connection pool with OClient](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#Setup-database-connection-pool-with-OClient)
-  - [Working with ODatabase instance](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#Working-with-ODatabase-instance)
-  - []()
+  - [Setup database connection pool with OClient](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool-with-oclient)
+  - [Working with ODatabase instance](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#working-with-odatabase-instance)
+  - [ORecord and ODocument objects](#orecord-and-odocument-objects)
 
 
 ### Installation
@@ -47,3 +47,6 @@ ODatabase database = new ODatabase("myTestDatabaseAlias");
 
 database.Close(); // or database.Dispose()
 ```
+
+
+### ORecord and ODocument objects
