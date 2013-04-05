@@ -51,4 +51,18 @@ database.Close(); // or database.Dispose()
 
 ### ORecord and ODocument objects
 
-Database operations usually return results in the form of ```ORecord``` instances which contains several properties such as record identifier ```ORID```, ```Version``` number and record ```Type```. Furthermore each ```ORecord``` instance encapsulates ```ODocument``` object that represents a basic unit of data storage in the form of ```Dictionary<string, object>``` which makes it similar to JSON objects.
+Database operations usually return results in the form of ```ORecord``` instances which contains several properties such as record identifier ```ORID```, ```Version``` number and record ```Type```. Furthermore each ```ORecord``` instance encapsulates ```ODocument``` object that represents a basic unit of data storage in the form of ```Dictionary<string, object>``` which makes it similar to JSON objects. ```ODocument``` expose three basic methods ```HasField```, ```GetField``` and ```SetField``` that are used to store and retrieve data.
+
+```cs
+ODocument document = new ODocument();
+document.SetField("foo", "foo string value");
+document.SetField("bar", 12345);
+document.SetField("embedded.foo", "embedded foo string value");
+
+if (document.HasField("foo") && document.HasField("bar") && document.HasField("embedded.foo"))
+{
+    string foo = document.GetField<string>("foo");
+    int foo = document.GetField<int>("bar");
+    string embeddedFoo = document.GetField<string>("embedded.foo");
+}
+```
