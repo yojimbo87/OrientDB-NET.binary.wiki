@@ -1,6 +1,7 @@
   - [Installation](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#installation)
-  - [Setup database connection pool](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool)
-  - [Get database connection from the pool](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#get-database-connection-from-the-pool)
+  - [Setup database connection pool with OClient](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#Setup-database-connection-pool-with-OClient)
+  - [Working with ODatabase instance](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#Working-with-ODatabase-instance)
+  - []()
 
 
 ### Installation
@@ -8,9 +9,9 @@
 Currently driver can be installed by cloning github repository, building the project and referencing dll file. Nuget package will come soon.
 
 
-### Setup database connection pool
+### Setup database connection pool with OClient
 
-Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with connection parameters. Reason behind connection pooling is to save time during which the client connects with server. Once pool is initiated it contains a number of ready to use persistent connections which are used by ```ODatabase``` object transparently.
+Pool of pre-initialized database connections can be created with ```OClient.CreateDatabasePool``` static method with connection parameters. Reason behind connection pooling is to save time during which the client connects with server. Once pool is initiated it contains a number of ready to use persistent connections which are used by ```ODatabase``` object transparently. Previously created database connect pools can be removed with ```OClient.DropDatabasePool``` static method.
 
 ```cs
 OClient.CreateDatabasePool(
@@ -26,7 +27,7 @@ OClient.CreateDatabasePool(
 ```
 
 
-### Get database connection from the pool
+### Working with ODatabase instance
 
 Pre-created database connections from the pool can be used when ```ODatabase``` object is instantiated with connection alias parameter.
 
