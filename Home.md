@@ -4,6 +4,10 @@
   - [ORecord and ODocument objects](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#orecord-and-odocument-objects)
   - [Query and Command methods](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#query-and-command-methods)
   - [Fluent API for SQL queries](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#fluent-api-for-sql-queries)
+    - [Create class](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#create-class)
+    - [Create cluster]()
+    - [Create edge]()
+    - [Create vertex]()
 
 
 ### Installation
@@ -110,3 +114,36 @@ List<ORecord> result = database
     .And("someField").Equals(123)
     .ToList();
 ```
+
+
+###### Create class
+
+<table>
+  <thead><tr>
+    <th>SQL</th><th>Fluent untyped</th><th>Fluent typed</th>
+  </tr></thead>
+  <tbody>
+  <tr>
+    <td>
+```
+CREATE CLASS TestVertexClass
+EXTENDS OGraphVertex
+```
+    </td>
+    <td>
+```csharp
+database
+    .Create.Class("TestVertexClass")
+    .Extends("OGraphVertex")
+```
+    </td>
+    <td>
+```csharp
+database
+    .Create.Class<TestVertexClass>()
+    .Extends<OGraphVertex>()
+```
+    </td>
+  </tr>
+  </tbody>
+</table>
