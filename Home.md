@@ -126,15 +126,15 @@ Result of chained operations is SQL string which can be accessed by calling `ToS
 
 <table>
   <thead>
-    <tr><th>`ToString`</th><th>`Run`</th><th>`ToList`</th></tr>
+    <tr><th>ToString</th><th>Run</th><th>ToList</th></tr>
   </thead>
   <tbody>
     <tr>
       <td>
 ```csharp
-// CREATE CLASS TestClass EXTENDS OGraphVertex
+// CREATE CLASS TestVertexClass EXTENDS OGraphVertex
 string query = database
-    .Create.Class("TestClass")
+    .Create.Class("TestVertexClass")
     .Extends("OGraphVertex")
     .ToString();
 ```
