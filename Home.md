@@ -2,7 +2,8 @@
   - [Setup database connection pool with OClient](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool-with-oclient)
   - [Working with ODatabase instance](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#working-with-odatabase-instance)
   - [ORecord and ODocument objects](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#orecord-and-odocument-objects)
-  - [Fluent API]()
+  - [Query and Command methods](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#query-and-command-methods)
+  - [Fluent API for SQL queries](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#fluent-api-for-sql-queries)
 
 
 ### Installation
