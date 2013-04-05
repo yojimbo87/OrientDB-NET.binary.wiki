@@ -136,8 +136,7 @@ database
     .Create.Class("TestVertexClass")
     .Extends("OGraphVertex")
 ```
-    </td>
-    <td>
+
 ```csharp
 database
     .Create.Class<TestVertexClass>()
@@ -168,8 +167,7 @@ database
     .Create
     .Cluster("TestVertexClass", OClusterType.Physical)
 ```
-    </td>
-    <td>
+
 ```csharp
 database
     .Create
