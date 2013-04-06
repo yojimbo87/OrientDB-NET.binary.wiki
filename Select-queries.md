@@ -90,6 +90,7 @@ WHERE foo CONTAINS 'english'
     <td>
 ```csharp
 List<ORecord> result = database
+    .Select()
     .From("OGraphVertex")
     .Where("foo").Contains("english")
     .And("bar").Contains("foo", 123)
@@ -98,6 +99,7 @@ List<ORecord> result = database
 or
 ```csharp
 List<ORecord> result = database
+    .Select()
     .From<OGraphVertex>()
     .Where("foo").Contains("english")
     .And("bar").Contains("foo", 123)
