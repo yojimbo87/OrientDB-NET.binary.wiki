@@ -9,7 +9,7 @@
 SELECT foo AS Foo, 
     bar AS Bar, 
     first(baz) AS Baz, 
-baq[0] AS Baq 
+    baq[0] AS Baq 
 FROM OGraphVertex
 ```
     </td>
