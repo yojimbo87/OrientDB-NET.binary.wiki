@@ -7,8 +7,8 @@
     <td>
 ```
 SELECT foo AS Foo, 
-bar AS Bar, 
-first(baz) AS Baz, 
+    bar AS Bar, 
+    first(baz) AS Baz, 
 baq[0] AS Baq 
 FROM OGraphVertex
 ```
@@ -42,11 +42,11 @@ List<ORecord> result = database
 SELECT
 FROM OGraphVertex 
 WHERE foo = 'foo string' 
-AND bar != 12345 
-OR baz <= 10
-OR baq >= 50
-OR f1 LIKE 'text%'
-OR f2 IS NULL
+    AND bar != 12345 
+    OR baz <= 10
+    OR baq >= 50
+    OR f1 LIKE 'text%'
+    OR f2 IS NULL
 ```
     </td>
     <td>
@@ -84,7 +84,7 @@ List<ORecord> result = database
 SELECT 
 FROM OGraphVertex 
 WHERE foo CONTAINS 'english' 
-AND bar CONTAINS (foo = 123)
+    AND bar CONTAINS (foo = 123)
 ```
     </td>
     <td>
