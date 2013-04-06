@@ -15,14 +15,14 @@ EXTENDS OGraphVertex
 database
     .Create.Class("TestVertexClass")
     .Extends("OGraphVertex")
-    .Run()
+    .Run();
 ```
 or
 ```csharp
 database
     .Create.Class<TestVertexClass>()
     .Extends<OGraphVertex>()
-    .Run()
+    .Run();
 ```
     </td>
   </tr>
@@ -37,13 +37,13 @@ CREATE CLUSTER TestVertexClass PHYSICAL
 ```csharp
 database
     .Create.Cluster("TestVertexClass", OClusterType.Physical)
-    .Run()
+    .Run();
 ```
 or
 ```csharp
 database
     .Create.Cluster<TestVertexClass>(OClusterType.Physical)
-    .Run()
+    .Run();
 ```
     </td>
   </tr>
@@ -67,7 +67,7 @@ database
     .To(new ORID(8, 1))
     .Set("Foo", "foo string value")
     .Also("Bar", 12345)
-    .Run()
+    .Run();
 ```
 or
 ```csharp
