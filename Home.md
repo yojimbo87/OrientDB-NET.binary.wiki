@@ -5,6 +5,7 @@
   - [Query and Command methods](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#query-and-command-methods)
   - [Fluent API for SQL queries](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#fluent-api-for-sql-queries)
     - [[Create queries | Create-queries]]
+    - [[Select queries | Select-queries]]
 
 
 ### Installation
@@ -159,3 +160,4 @@ List<ORecord> result = database
 
 More examples on using the fluent API:
   - [[Create queries | Create-queries]]
+  - [[Select queries | Select-queries]]
