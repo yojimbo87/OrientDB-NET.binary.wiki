@@ -55,7 +55,7 @@ CREATE EDGE TestEdgeClass
 CLUSTER OGraphEdge
 FROM #8:0 TO #8:1
 SET Foo = 'foo string value',
-Bar = 12345
+    Bar = 12345
 ```
     </td>
     <td>
@@ -66,7 +66,7 @@ database
     .From(new ORID(8, 0))
     .To(new ORID(8, 1))
     .Set("Foo", "foo string value")
-    .Also("Bar", 12345)
+    .Set("Bar", 12345)
     .Run();
 ```
 or
@@ -92,7 +92,7 @@ database
 CREATE VERTEX TestVertexClass
 CLUSTER OGraphVertex
 SET Foo = 'foo string value',
-Bar = 12345
+    Bar = 12345
 ```
     </td>
     <td>
@@ -101,7 +101,7 @@ database
     .Create.Vertex("TestVertexClass")
     .Cluster("OGraphVertex")
     .Set("Foo", "foo string value")
-    .Also("Bar", 12345)
+    .Set("Bar", 12345)
     .Run();
 ```
 or
