@@ -7,27 +7,27 @@
     <td>
 ```
 INSERT INTO TestVertexClass
-SET foo = 'new string value',
-    bar = 54321
+SET Foo = 'new string value',
+    Bar = 54321
 ```
     </td>
     <td>
 ```csharp
 ORecord record = database
     .Insert.Into("TestVertexClass")
-    .Set("foo", "new string value")
-    .Set("bar", 54321)
+    .Set("Foo", "new string value")
+    .Set("Bar", 54321)
     .Run();
 ```
 or
 ```csharp
-ODocument document = new ODocument();
-document.SetField("foo", "new string value");
-document.SetField("bar", 54321);
+TestVertexClass obj = new TestVertexClass();
+obj.Foo = "new string value";
+obj.Bar = 54321;
 
 ORecord record = database
     .Insert.Into<TestVertexClass>()
-    .Set(document)
+    .Set(obj)
     .Run();
 ```
     </td>
@@ -38,8 +38,8 @@ ORecord record = database
 ```
 INSERT INTO TestVertexClass
 CLUSTER TestCluster
-SET foo = 'new string value',
-bar = 54321
+SET Foo = 'new string value',
+    Bar = 54321
 ```
     </td>
     <td>
@@ -47,16 +47,20 @@ bar = 54321
 ORecord record = database
     .Insert.Into("TestVertexClass")
     .Cluster("TestCluster")
-    .Set("foo", "new string value")
-    .Set("bar", 54321)
+    .Set("Foo", "new string value")
+    .Set("Bar", 54321)
     .Run();
 ```
 or
 ```csharp
+TestVertexClass obj = new TestVertexClass();
+obj.Foo = "new string value";
+obj.Bar = 54321;
+
 ORecord record = database
     .Insert.Into<TestVertexClass>()
     .Cluster<TestCluster>()
-    .Set(document)
+    .Set(obj)
     .Run();
 ```
     </td>
