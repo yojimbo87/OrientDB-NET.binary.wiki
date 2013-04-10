@@ -12,7 +12,7 @@
 
 ### Installation
 
-Currently driver can be installed by cloning github repository, building the project and referencing dll file. Nuget package will come soon.
+Download/install [nuget package](https://nuget.org/packages/OrientDB-NET.binary/) or clone [repository](https://github.com/yojimbo87/OrientDB-NET.binary) and build/reference Orient.Client dll file.
 
 
 ### Setup database connection pool with OClient
