@@ -41,7 +41,7 @@ database
 ```
 UPDATE #8:0
 SET foo = 'foo string value',
-bar = 12345
+    bar = 12345
 ```
     </td>
     <td>
