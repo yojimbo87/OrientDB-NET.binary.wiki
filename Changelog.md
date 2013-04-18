@@ -1,5 +1,7 @@
 ## 0.1.2 (next)
 
+ - ORecord method ToDocument() returns ODocument representation of record fields
+ - Implementation of db.Update.Record(recordInstance).Run()
  - Custom exceptions
 
 ## 0.1.1 (current)
