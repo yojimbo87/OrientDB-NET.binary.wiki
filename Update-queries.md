@@ -36,6 +36,39 @@ database
     </td>
   </tr>
 
+<tr>
+    <td>
+```
+UPDATE #8:0
+SET foo = 'foo string value',
+bar = 12345
+```
+    </td>
+    <td>
+```csharp
+ODocument document = new ODocument();
+document.SetField("foo", "foo string value");
+document.SetField("bar", 12345);
+
+database
+    .Update.Record(new ORID(8, 0))
+    .Set(document )
+    .Run();
+```
+or (since v0.1.2)
+```csharp
+ORecord record = new ORecord();
+record.ORID = new ORID(8, 0);
+record.SetField("foo", "foo string value");
+record.SetField("bar", 12345);
+
+database
+    .Update.Record(record)
+    .Run();
+```
+    </td>
+  </tr>
+
   <tr>
     <td>
 ```
