@@ -8,6 +8,8 @@
     - [[Insert queries | Insert-queries]]
     - [[Update queries | Update-queries]]
     - [[Select queries | Select-queries]]
+  - [[Changelog | Changelog]]
+  - [[Limitations | Limitations]]
 
 
 ### Installation
