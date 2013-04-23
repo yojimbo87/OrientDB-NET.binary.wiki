@@ -1,7 +1,8 @@
-## 0.1.2 (next)
+## 0.2.0 (next)
  
+ - API for deleting documents, vertices and edges
  - OBaseRecord class for model classes
- - New SQL query generator/compiler
+ - New SQL query generator/compiler with refactored API
  - Custom exceptions
 
 ## 0.1.1 (current)
