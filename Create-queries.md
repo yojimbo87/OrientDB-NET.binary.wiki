@@ -60,7 +60,7 @@ SET Foo = 'foo string value',
     </td>
     <td>
 ```csharp
-database
+ODocument edge = database
     .Create.Edge("TestEdgeClass")
     .Cluster("OGraphEdge")
     .From(new ORID(8, 0))
@@ -71,17 +71,18 @@ database
 ```
 or
 ```csharp
-TestEdgeClass testObj = new TestEdgeClass();
-testObj.Foo = "foo string value";
-testObj.Bar = 12345;
+ODocument document = new ODocument();
+document.SetField("Foo", "foo string value");
+document.SetField("Bar", 12345);
 
-database
+// TestEdgeClass derives from OBaseRecord
+TestEdgeClass edge = database
     .Create.Edge<TestEdgeClass>()
     .Cluster<OGraphEdge>()
     .From(new ORID(8, 0))
     .To(new ORID(8, 1))
-    .Set(testObj)
-    .Run();
+    .Set(document)
+    .Run<TestEdgeClass>();
 ```
     </td>
   </tr>
@@ -97,7 +98,7 @@ SET Foo = 'foo string value',
     </td>
     <td>
 ```csharp
-database
+ODocument document = database
     .Create.Vertex("TestVertexClass")
     .Cluster("OGraphVertex")
     .Set("Foo", "foo string value")
@@ -106,15 +107,16 @@ database
 ```
 or
 ```csharp
-TestVertexClass testObj = new TestVertexClass();
-testObj.Foo = "foo string value";
-testObj.Bar = 12345;
+ODocument document = new ODocument();
+document.SetField("Foo", "foo string value");
+document.SetField("Bar", 12345);
 
-database
+// TestVertexClass derives from OBaseRecord
+TestVertexClass vertex = database
     .Create.Vertex<TestVertexClass>()
     .Cluster<OGraphVertex>()
-    .Set(testObj)
-    .Run();
+    .Set(document)
+    .Run<TestVertexClass>();
 ```
     </td>
   </tr>
