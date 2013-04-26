@@ -33,6 +33,30 @@ database
     .Where("@rid").Equals(new ORID(8, 0))
     .Run();
 ```
+or
+```csharp
+ODocument document = new ODocument();
+document.OClassName = "TestVertexClass";
+document.SetField("foo", "new string value");
+document.SetField("bar", 54321);
+
+database
+    .Update(document)
+    .Where("@rid").Equals(new ORID(8, 0))
+    .Run();
+```
+or
+```csharp
+ODocument document = new ODocument();
+document.OClassName = "TestVertexClass";
+document.SetField("foo", "new string value");
+document.SetField("bar", 54321);
+
+database
+    .Update(document)
+    .Where("@rid").Equals(new ORID(8, 0))
+    .Run();
+```
     </td>
   </tr>
 
@@ -55,15 +79,26 @@ database
     .Set(document )
     .Run();
 ```
-or (since v0.1.2)
+or
 ```csharp
-ORecord record = new ORecord();
-record.ORID = new ORID(8, 0);
-record.SetField("foo", "foo string value");
-record.SetField("bar", 12345);
+ODocument document = new ODocument();
+document.ORID = new ORID(8, 0);
+document.SetField("foo", "foo string value");
+document.SetField("bar", 12345);
 
 database
-    .Update.Record(record)
+    .Update().Record(document)
+    .Run();
+```
+or
+```csharp
+ODocument document = new ODocument();
+document.ORID = new ORID(8, 0);
+document.SetField("foo", "foo string value");
+document.SetField("bar", 12345);
+
+database
+    .Update(document)
     .Run();
 ```
     </td>
