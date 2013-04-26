@@ -1,11 +1,16 @@
-## 0.2.0 (next)
+## 0.2.1 (next)
+
+ - XML docs for the existing API
+
+## 0.2.0 (current)
  
  - API for deleting documents, vertices and edges
- - OBaseRecord class for model classes
+ - API for creating documents
+ - OBaseRecord class with OrientDB specific properties for custom model classes
  - New SQL query generator/compiler with refactored API
  - Custom exceptions
 
-## 0.1.1 (current)
+## 0.1.1
 
  - Auto-reconnect of pool connections (e.g. when database went down and up again)
 
