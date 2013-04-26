@@ -15,7 +15,7 @@ FROM OGraphVertex
     </td>
     <td>
 ```csharp
-List<ORecord> result = database
+List<ODocument> result = database
     .Select("foo").As("Foo")
     .Also("bar").As("Bar")
     .Also("baz").First().As("Baz")
@@ -25,13 +25,13 @@ List<ORecord> result = database
 ```
 or
 ```csharp
-List<ORecord> result = database
+List<MyCustomVertexClass> result = database
     .Select("foo").As("Foo")
     .Also("bar").As("Bar")
     .Also("baz").First().As("Baz")
     .Also("baq").Nth(0).As("Baq")
     .From<OGraphVertex>()
-    .ToList();
+    .ToList<MyCustomVertexClass>();
 ```
     </td>
   </tr>
@@ -51,7 +51,7 @@ WHERE foo = 'foo string'
     </td>
     <td>
 ```csharp
-List<ORecord> result = database
+List<ODocument> result = database
     .Select()
     .From("OGraphVertex")
     .Where("foo").Equals("foo string")
@@ -64,7 +64,7 @@ List<ORecord> result = database
 ```
 or
 ```csharp
-List<ORecord> result = database
+List<MyCustomVertexClass> result = database
     .Select()
     .From<OGraphVertex>()
     .Where("foo").Equals("foo string")
@@ -73,7 +73,7 @@ List<ORecord> result = database
     .Or("baq").GreaterEqual(50)
     .Or("f1").Like("text%")
     .Or("f2").IsNull()
-    .ToList();
+    .ToList<MyCustomVertexClass>();
 ```
     </td>
   </tr>
@@ -89,7 +89,7 @@ WHERE foo CONTAINS 'english'
     </td>
     <td>
 ```csharp
-List<ORecord> result = database
+List<ODocument> result = database
     .Select()
     .From("OGraphVertex")
     .Where("foo").Contains("english")
@@ -98,12 +98,12 @@ List<ORecord> result = database
 ```
 or
 ```csharp
-List<ORecord> result = database
+List<MyCustomVertexClass> result = database
     .Select()
     .From<OGraphVertex>()
     .Where("foo").Contains("english")
     .And("bar").Contains("foo", 123)
-    .ToList();
+    .ToList<MyCustomVertexClass>();
 ```
     </td>
   </tr>
