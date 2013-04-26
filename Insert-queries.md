@@ -7,27 +7,38 @@
     <td>
 ```
 INSERT INTO TestVertexClass
-SET Foo = 'new string value',
-    Bar = 54321
+SET Foo = 'foo string value',
+    Bar = 12345
 ```
     </td>
     <td>
 ```csharp
-ORecord record = database
-    .Insert.Into("TestVertexClass")
-    .Set("Foo", "new string value")
-    .Set("Bar", 54321)
+ODocument document = database
+    .Insert("TestVertexClass")
+    .Set("Foo", "foo string value")
+    .Set("Bar", 12345)
     .Run();
 ```
 or
 ```csharp
-TestVertexClass obj = new TestVertexClass();
-obj.Foo = "new string value";
-obj.Bar = 54321;
+ODocument document = new ODocument();
+document.SetField("Foo", "foo string value");
+document.SetField("Bar", 12345);
 
-ORecord record = database
-    .Insert.Into<TestVertexClass>()
-    .Set(obj)
+ODocument insertedDocument = database
+    .Insert<TestVertexClass>()
+    .Set(document)
+    .Run();
+```
+or
+```csharp
+ODocument document = new ODocument();
+document.OClassName = "TestVertexClass";
+document.SetField("Foo", "foo string value");
+document.SetField("Bar", 12345);
+
+ODocument insertedDocument = database
+    .Insert(document)
     .Run();
 ```
     </td>
@@ -38,29 +49,28 @@ ORecord record = database
 ```
 INSERT INTO TestVertexClass
 CLUSTER TestCluster
-SET Foo = 'new string value',
-    Bar = 54321
+SET Foo = 'foo string value',
+    Bar = 12345
 ```
     </td>
     <td>
 ```csharp
-ORecord record = database
-    .Insert.Into("TestVertexClass")
+ODocument document = database
+    .Insert("TestVertexClass")
     .Cluster("TestCluster")
-    .Set("Foo", "new string value")
-    .Set("Bar", 54321)
+    .Set("Foo", "foo string value")
+    .Set("Bar", 12345)
     .Run();
 ```
 or
 ```csharp
 TestVertexClass obj = new TestVertexClass();
-obj.Foo = "new string value";
-obj.Bar = 54321;
+obj.Foo = "foo string value";
+obj.Bar = 12345;
 
-ORecord record = database
-    .Insert.Into<TestVertexClass>()
-    .Cluster<TestCluster>()
-    .Set(obj)
+ODocument document = database
+    .Insert(obj)
+    .Cluster("TestCluster")
     .Run();
 ```
     </td>
