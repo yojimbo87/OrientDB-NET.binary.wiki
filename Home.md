@@ -1,7 +1,7 @@
   - [Installation](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#installation)
   - [Setup database connection pool with OClient](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#setup-database-connection-pool-with-oclient)
   - [Working with ODatabase instance](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#working-with-odatabase-instance)
-  - [ORecord and ODocument class](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#orecord-and-odocument-class)
+  - [ODocument class](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#odocument-class)
   - [Query and Command methods](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#query-and-command-methods)
   - [Fluent API for SQL queries](https://github.com/yojimbo87/OrientDB-NET.binary/wiki#fluent-api-for-sql-queries)
     - [[Create queries | Create-queries]]
@@ -57,9 +57,33 @@ database.Close(); // or database.Dispose()
 ```
 
 
-### ORecord and ODocument class
+### ODocument class
 
-Database operations usually return results in the form of `ORecord` instances which contains several properties such as record identifier `ORID`, `Version` number and record `Type`. Furthermore each `ORecord` class encapsulates `ODocument` object that represents a basic unit of data storage in the form of `Dictionary<string, object>` which makes it similar to JSON objects. `ODocument` expose three basic methods `HasField`, `GetField` and `SetField` that are used to store and retrieve data. These methods are also present in `ORecord` class.
+Database operations return results in the form of `ODocument` objects which contain several OrientDB specific properties and encapsulated fields in the form of `Dictionary<string, object>` data structure similar to JSON object. These fields can be manipulated by three basic methods that are used to check, retrieve and store data.
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="2">ODocument object</th>
+    </tr>
+    <tr>
+      <th>OrientDB specific properties</th>
+      <th>Methods for fields manipulation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        ORID<br />OVersion<br />OType<br />OClassName<br />OClassId
+      </td>
+      <td>
+        HasField<br />GetField<br />SetField
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+It is also possible to retrieve or store nested/embedded objects within fields with dot notation. Example usage is shown below:
 
 ```csharp
 ODocument document = new ODocument();
@@ -78,14 +102,25 @@ if (document.HasField("foo") && document.HasField("bar") && document.HasField("e
 
 ### Query and Command methods
 
-`ODatabase` class provides `Query` method for idempotent (e.g. select) and `Command` method for non-idempotent (e.g. insert, update, ...) commands for executing raw SQL strings. To know more about OrientDB querying capabilities check out its [SQL docs](https://github.com/nuvolabase/orientdb/wiki/SQL).
+`ODatabase` class provides `Query` method for idempotent (e.g. select) and `Command` method for non-idempotent (e.g. insert, update, ...) commands for executing raw SQL query strings. To know more about OrientDB querying capabilities check out its [SQL docs](https://github.com/nuvolabase/orientdb/wiki/SQL).
 
 ```csharp
 using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
 {
     database.Command("INSERT INTO Profile (name, surname) values ('Jay', 'Miner')");
 
-    List<ORecord> result = database.Query("SELECT FROM Profile");
+    List<ODocument> result = database.Query("SELECT FROM Profile");
+
+    foreach (ODocument document in result)
+    {
+        Console.WriteLine(
+            "Doc {0} class {1}: {2} {3}", 
+            document.ORID.ToString(), 
+            document.OClassName,
+            document.GetField<string>("name"),
+            document.GetField<string>("surname")
+        );
+    }
 }
 ```
 
@@ -102,7 +137,7 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
     <tr>
       <td>
 ```csharp
-List<ORecord> result = database.Query(
+List<ODocument> result = database.Query(
     "SELECT foo AS myFoo, " + 
     "bar AS myBar " +
     "FROM OGraphVertex " +
@@ -113,7 +148,7 @@ List<ORecord> result = database.Query(
       </td>
       <td>
 ```csharp
-List<ORecord> result = database
+List<ODocument> result = database
     .Select("foo").As("myFoo")
     .Also("bar").As("myBar")
     .From<OGraphVertex>()
@@ -126,7 +161,7 @@ List<ORecord> result = database
   </tbody>
 </table>
 
-Result of chained operations is SQL string which can be accessed by calling `ToString` method. `Run` method in case of non-idempotent and `ToList` method in case of idempotent operations is used to execute the underlying SQL query which was constructed by the fluent API.
+`ToList` method in case of idempotent operations and `Run` method in case of non-idempotent operations is used to execute the underlying SQL query which was constructed by the fluent API. `ToString` method returns actual raw SQL query string.
 
 <table>
   <thead>
@@ -152,7 +187,7 @@ short classId = database
       </td>
       <td>
 ```csharp
-List<ORecord> result = database
+List<ODocument> result = database
     .Select("foo", "bar")
     .From("TestClass")
     .ToList();
