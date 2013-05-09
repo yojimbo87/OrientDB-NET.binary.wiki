@@ -1,8 +1,10 @@
-## 0.2.1 (next)
+## 0.2.1 (current - tested against orientdb-1.4.0-20130408.154815-148 snapshot)
 
- - XML docs for the existing API
+ - Implemented OrderBy method for SQL select queries
+ - Implemented Skip method for SQL select queries
+ - Implemented SET type de/serialization
 
-## 0.2.0 (current)
+## 0.2.0
  
  - API for deleting documents, vertices and edges
  - API for creating documents
