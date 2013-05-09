@@ -1,4 +1,6 @@
-## 0.2.1 (current - tested against orientdb-1.4.0-20130408.154815-148 snapshot)
+## 0.2.1 (current)
+
+**Tested against orientdb-1.4.0-20130408.154815-148 snapshot**
 
  - Implemented OrderBy method for SQL select queries
  - Implemented Skip method for SQL select queries
