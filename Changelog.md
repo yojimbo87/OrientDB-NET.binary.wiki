@@ -1,4 +1,9 @@
-## 0.2.1 (current)
+## Next version
+
+ - Changed OGraphVertex to OVertex class
+ - Changed OGraphEdge to OEdge class
+
+## 0.2.1 (Current version)
 
 **Tested against orientdb-1.4.0-20130408.154815-148 snapshot**
 
