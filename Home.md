@@ -137,7 +137,7 @@ using (ODatabase database = new ODatabase("myTestDatabaseAlias"))
   <tbody>
     <tr>
       <td>
-```csharp
+``` csharp
 List<ODocument> result = database.Query(
     "SELECT foo AS myFoo, " + 
     "bar AS myBar " +
