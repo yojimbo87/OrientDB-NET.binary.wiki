@@ -5,7 +5,7 @@
   <tbody>
   <tr>
     <td>
-```
+```sql
 INSERT INTO TestVertexClass
 SET Foo = 'foo string value',
     Bar = 12345
