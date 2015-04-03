@@ -5,7 +5,7 @@
   <tbody>
   <tr>
     <td>
-```
+```sql
 SELECT foo AS Foo, 
     bar AS Bar, 
     first(baz) AS Baz, 
@@ -38,7 +38,7 @@ List<MyCustomVertexClass> result = database
 
   <tr>
     <td>
-```
+```sql
 SELECT
 FROM OGraphVertex 
 WHERE foo = 'foo string' 
@@ -80,7 +80,7 @@ List<MyCustomVertexClass> result = database
 
   <tr>
     <td>
-```
+```sql
 SELECT 
 FROM OGraphVertex 
 WHERE foo CONTAINS 'english' 
